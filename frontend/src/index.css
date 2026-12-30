@@ -1,0 +1,107 @@
+@import "@xyflow/react/dist/style.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    background-color: #03050a;
+    color: #f1f5f9;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Deep obsidian matte backdrop — calm, zero visual noise */
+.command-grid {
+  background-color: #03050a;
+  background-image:
+    radial-gradient(ellipse 60% 40% at 50% -10%, rgba(56, 189, 248, 0.045), transparent 65%),
+    radial-gradient(ellipse 40% 35% at 100% 100%, rgba(16, 185, 129, 0.03), transparent 60%);
+}
+
+.glass-panel {
+  background: #080c14;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.surface-elevated {
+  background: #0c111b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.react-flow__controls {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0a0f18;
+}
+.react-flow__controls-button {
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  fill: #94a3b8;
+  color: #94a3b8;
+}
+.react-flow__controls-button:hover {
+  background: rgba(255, 255, 255, 0.06);
+  fill: #f8fafc;
+}
+.react-flow__minimap {
+  background: #06090f !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+.react-flow__attribution {
+  display: none !important;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(244, 63, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0);
+  }
+}
+
+.shock-pulse {
+  animation: pulse-ring 2.2s infinite;
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.backup-edge-animated path {
+  animation: dash-flow 1.2s linear infinite;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
